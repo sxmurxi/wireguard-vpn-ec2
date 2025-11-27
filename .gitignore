@@ -1,0 +1,6 @@
+config/
+*.key
+*.conf
+*.pem
+*.crt
+*.log

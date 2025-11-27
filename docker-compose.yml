@@ -1,0 +1,24 @@
+services:
+  wireguard:
+    image: linuxserver/wireguard
+    container_name: wireguard
+    cap_add:
+      - NET_ADMIN        # даёт контейнеру права на сетевые настройки
+      - SYS_MODULE       # права на работу с модулями ядра
+    environment:
+      - PUID=1000        # ID пользователя внутри контейнера
+      - PGID=1000        # ID группы
+      - TZ=Europe/Kyiv   # часовой пояс
+      - SERVERURL=16.171.225.48  # сюда потом подставишь публичный IP EC2
+      - SERVERPORT=51820
+      - PEERS=1          # сколько клиентов сгенерировать (можно 1 для начала)
+      - PEERDNS=1.1.1.1  # DNS для клиентов
+      - INTERNAL_SUBNET=10.8.0.0
+    volumes:
+      - ./config:/config
+      - /lib/modules:/lib/modules
+    ports:
+      - 51820:51820/udp
+    sysctls:
+      - net.ipv4.conf.all.src_valid_mark=1
+    restart: always
